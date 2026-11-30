@@ -1,0 +1,97 @@
+{
+  "tesserae_compat": "1.x",
+  "name": "Murmuration",
+  "version": "0.1.0",
+  "kind": "widget",
+  "description": "Full-bleed starling murmuration at dusk: hundreds to thousands of birds wheeling in a folding, pouring cloud over a low rolling horizon of scrub and bare trees, reeds or pylons. The flock is a closed-form function of the seed and the clock, so every refresh finds the same birds a little further on, and in live mode it flies. Ten palettes from warm dusk and blue hour to 1-bit ink, grayscale and BWRY, with a no-gradient mode for clean e-ink dithering.",
+  "icon": "ph-bird",
+  "supports": {
+    "sizes": ["xs", "sm", "md", "lg"]
+  },
+  "cell_options": [
+    {
+      "name": "palette",
+      "type": "select",
+      "label": "Palette",
+      "default": "dusk",
+      "choices": [
+        { "value": "dusk", "label": "Dusk (warm sky)" },
+        { "value": "ember", "label": "Ember sunset" },
+        { "value": "dawn", "label": "Dawn (pale)" },
+        { "value": "mist", "label": "Mist" },
+        { "value": "bluehour", "label": "Blue hour" },
+        { "value": "night", "label": "Night (moonlit)" },
+        { "value": "sepia", "label": "Sepia" },
+        { "value": "ink", "label": "Ink (1-bit friendly)" },
+        { "value": "gray", "label": "Grayscale" },
+        { "value": "bwry", "label": "BWRY (tag panels)" }
+      ]
+    },
+    {
+      "name": "flock",
+      "type": "select",
+      "label": "Flock",
+      "default": "medium",
+      "choices": [
+        { "value": "small", "label": "Small (900 birds)" },
+        { "value": "medium", "label": "Medium (2,200)" },
+        { "value": "large", "label": "Large (4,200)" },
+        { "value": "vast", "label": "Vast (7,000)" }
+      ]
+    },
+    {
+      "name": "horizon",
+      "type": "select",
+      "label": "Horizon",
+      "default": "treeline",
+      "choices": [
+        { "value": "treeline", "label": "Scrub, fence and bare trees" },
+        { "value": "reeds", "label": "Reedbed" },
+        { "value": "wires", "label": "Pylons and wires" },
+        { "value": "none", "label": "Open land" }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "select",
+      "label": "Motion",
+      "default": "gentle",
+      "choices": [
+        { "value": "calm", "label": "Calm" },
+        { "value": "gentle", "label": "Gentle" },
+        { "value": "lively", "label": "Lively" }
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "string",
+      "label": "Seed (same seed = same flock and land)",
+      "default": ""
+    },
+    {
+      "name": "gradients",
+      "type": "boolean",
+      "label": "Gradients (sky, glow, soft depth)",
+      "default": true
+    },
+    {
+      "name": "sun",
+      "type": "boolean",
+      "label": "Sun or moon disc",
+      "default": true
+    }
+  ],
+  "fragments": [
+    { "id": "tile", "label": "Murmuration tile", "w": 240, "h": 240 }
+  ],
+  "data_schema": {
+    "fields": [
+      { "name": "now_min", "type": "num", "label": "Minutes since epoch" },
+      { "name": "hour", "type": "num", "label": "Local hour" }
+    ],
+    "sample": {
+      "now_min": 29812345,
+      "hour": 17.5
+    }
+  }
+}
